@@ -111,7 +111,7 @@ export interface RecurrencePreview {
   ended?: boolean
 }
 
-/** 条目审核待办是否已过用户审核截止时间（截止时间为空表示长期有效，永不过期） */
+/** 条目审核待办是否已过用户审核截止时间（截止时间为空表示历史数据，不做过期判断） */
 export function isReviewExpired(task: Pick<ScheduledTask, 'review_expires_at' | 'created'>): boolean {
   if (task.review_expires_at === null || task.review_expires_at === undefined) {
     return false

@@ -38,8 +38,8 @@
       </div>
     </div>
 
-    <el-alert v-if="reviewExpired" type="warning" :closable="false" show-icon title="解析待办已过期，系统将自动写入"
-      description="审核截止时间已过，无法再编辑或确认写入。" class="expired-banner" />
+    <el-alert v-if="reviewExpired" type="warning" :closable="false" show-icon title="解析待办已过期，条目已丢弃"
+      description="审核截止时间已过，条目已从待办中移除，请重新解析。" class="expired-banner" />
 
     <!-- 加载状态 -->
     <div v-loading="loading.results" class="content-container" :class="{ 'is-review-expired': reviewExpired }">
@@ -386,7 +386,7 @@ const remainingTime = computed(() => {
   const remainingMs = expiryTime - Date.now()
 
   if (remainingMs <= 0) {
-    return '已过期，等待自动写入'
+    return '已过期，条目已丢弃'
   }
 
   const remainingHours = Math.floor(remainingMs / (3600 * 1000))

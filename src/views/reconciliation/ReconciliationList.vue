@@ -425,7 +425,7 @@ function handleStart(task: ScheduledTask) {
   }
   if (task.task_type === 'entry_review') {
     if (isReviewExpired(task)) {
-      ElMessage.warning('条目审核待办已过期，系统将自动写入')
+      ElMessage.warning('条目审核待办已过期，条目已丢弃')
       return
     }
     router.push('/entry-review')
@@ -457,18 +457,18 @@ async function handleCompleteRecurring(task: ScheduledTask) {
   }
 }
 
-// 计算剩余时间（基于 review_expires_at；为空表示长期有效）
+// 计算剩余时间（基于 review_expires_at；为空表示历史数据，不承诺有效期）
 function getRemainingTime(task: ScheduledTask): string {
   if (task.review_expires_at === null || task.review_expires_at === undefined) {
-    // 空值表示「长期有效」（如仅含循环待办来源：永不过期、不自动写入）
-    return '长期有效'
+    // 没有可用的截止时间（历史数据），不承诺有效期
+    return '—'
   }
 
   const expiryTime = task.review_expires_at * 1000
   const remainingMs = expiryTime - Date.now()
 
   if (remainingMs <= 0) {
-    return '已过期，等待自动写入'
+    return '已过期，条目已丢弃'
   }
 
   const remainingHours = Math.floor(remainingMs / (3600 * 1000))
@@ -520,7 +520,7 @@ async function handleDateChange(taskId: number, newDate: string) {
 async function handleDirectWrite(task: ScheduledTask) {
   if (task.task_type !== 'entry_review') return
   if (isReviewExpired(task)) {
-    ElMessage.warning('条目审核待办已过期，系统将自动写入')
+    ElMessage.warning('条目审核待办已过期，条目已丢弃')
     return
   }
 

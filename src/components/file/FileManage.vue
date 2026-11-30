@@ -1480,6 +1480,7 @@ function statusTagType(status: string | undefined): TagProps['type'] {
         parsed: 'success',
         failed: 'danger',
         cancelled: 'info',
+        expired: 'warning',
         pending_review: 'info',
         needs_password: 'warning'
     }
@@ -1498,6 +1499,7 @@ function translateStatus(status: string | undefined): string {
         'parsed': '已解析',
         'failed': '解析失败',
         'cancelled': '取消解析',
+        'expired': '已过期',
         'pending_review': '待审核',
         'needs_password': '需要密码'
     };
