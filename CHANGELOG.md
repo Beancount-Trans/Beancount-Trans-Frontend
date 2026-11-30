@@ -1,3 +1,9 @@
+## [5.27.0](https://github.com/Beancount-Trans/Beancount-Trans-Frontend/compare/5.26.0...5.27.0) (2026-11-30)
+
+### Features
+
+* **file:** 展示已过期状态并更新到期丢弃文案 ([818cda5](https://github.com/Beancount-Trans/Beancount-Trans-Frontend/commit/818cda5881b3baf0b9b995bb31d0bb70acb070f4))
+
 ## [5.26.0](https://github.com/Beancount-Trans/Beancount-Trans-Frontend/compare/5.25.0...5.26.0) (2026-11-14)
 
 ### Features

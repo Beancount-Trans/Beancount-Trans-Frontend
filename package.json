@@ -1,7 +1,7 @@
 {
   "name": "beancount-trans-frontend",
   "private": true,
-  "version": "5.26.0",
+  "version": "5.27.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
